@@ -1,0 +1,338 @@
+/* *{
+  margin: auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+.body{
+  background-color: #2C2F35;
+  height: 735px;
+}
+
+.container {
+    padding: 10px;
+
+}
+.text {
+  text-align: center;
+  margin-top: 10px;
+  color: white;
+}
+.card>p{
+  font-size: 15px;
+}
+.card>img{
+  width: 20px;
+  height: 20px;
+}
+.card{
+  width: 100px;
+  height: 50px;
+  display: flex;
+  gap: 3px;
+  background-color: #32363C;
+  border-radius: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  color: white;
+}
+.card2{
+   width: 100px;
+  height: 50px;
+  background-color: #32363C;
+  border-radius: 20px;
+  font-size: 10px;
+  text-align: center;
+  padding-top: 7px;
+}
+.p1{
+  color: #6F72E2;
+  padding-bottom: 4px;
+}
+.p2{
+  color: white  ;
+}
+
+.img_p{
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.card3{
+  color: white;
+    width: 100px;
+  height: 50px;
+  background-color: #32363C;
+  border-radius: 20px;
+  font-size: 10px;
+  text-align: center;
+  padding-top: 10px;
+}
+.card3>h6{
+  color: #84CB69;
+}
+
+.list{
+  display: flex;
+  margin-top: 50px;
+}
+
+.modal{
+  position: absolute;
+  color: white;
+  width: 250px;
+  height: 180px;
+  background-color: #2C2F35;
+  border-radius: 15px;
+  text-align: center;
+  border: 2px solid black;
+}
+
+.modal>p{
+  margin-bottom: 20px;
+  margin-top: 10px;
+  font-size: 30px;
+  margin-left: 170px;
+}
+
+.first{
+  position: absolute;
+  text-align: center;
+  margin-left: 145px;
+  margin-top: 200px;
+  color: white;
+  display: block;
+}
+
+.second{
+    position: absolute;
+  text-align: center;
+  margin-left: 145px;
+  margin-top: 200px;
+  color: white;
+  display: none;
+}
+.hamster{
+  justify-content: center;
+  width: 260px;
+  height: 260px;
+    margin-left: 40px;
+    position: absolute;
+}
+
+.number1{
+  text-align: center;
+  color: white;
+} */
+
+
+/* 1. Umumiy sozlamalar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* Mobil qurilmalarda rasm bosilgandagi ko'k fonni yo'qotish */
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; /* Matn yoki rasmni belgilab bo'lmaydigan qilish */
+}
+
+body {
+  background-color: #1c1f24;
+  color: white;
+  font-family: 'Arial', sans-serif;
+  height: 100vh;
+  overflow: hidden; /* Ekran qimirlab ketmasligi uchun */
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* 2. Yuqori qism (Header) */
+.text {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: #f3ba2f; /* Hamster tilla rangi */
+}
+
+/* 3. Kartalar (Statistika qismi) */
+.list {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 10px;
+  margin-bottom: 40px;
+}
+
+.card, .card2, .card3 {
+  flex: 1; /* Hamma karta bir xil joy egallaydi */
+  max-width: 110px;
+  height: 65px;
+  background-color: #272a2f;
+  border: 1px solid #3d4148;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.card img, .img_p img {
+  width: 18px;
+  height: 18px;
+  margin-right: 4px;
+}
+
+.img_p {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+}
+
+.p1 {
+  color: #848890;
+  font-size: 9px;
+  margin-bottom: 2px;
+}
+
+.card3 h6 {
+  color: #84cb69;
+  margin-bottom: 2px;
+}
+
+/* 4. O'yin maydoni (Hamster qismi) */
+.container.game-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20px;
+}
+
+.number1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.hamster-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hamster {
+  width: 280px;
+  height: 280px;
+  transition: transform 0.1s ease;
+}
+
+.hamster:active {
+  transform: scale(0.92); /* Bosilganda kichrayish effekti */
+}
+
+/* 5. "+1" Animatsiyasi */
+.first {
+  position: absolute;
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+  pointer-events: none; /* Animatsiya bosishga xalaqit bermasligi uchun */
+  animation: floatUp 1s ease-out forwards;
+  z-index: 5;
+}
+
+.second {
+  display: none;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-150px);
+  }
+}
+
+/* 6. Modal oynasi (Lvl tanlash) */
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  background-color: #272a2f;
+  border-radius: 20px;
+  padding: 20px;
+  z-index: 100;
+  border: 2px solid #f3ba2f;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  margin-top: -150px;
+}
+
+.close-btn {
+  text-align: right;
+  font-size: 24px;
+  cursor: pointer;
+  color: #848890;
+  margin-bottom: 10px;
+}
+
+.lvl-list {
+  
+  justify-content: space-around;
+  margin-top: 10px;
+}
+
+.lvl-list img {
+  width: 250px;
+  height: 40px;
+  border-radius: 10px;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+
+.lvl-list img:hover {
+  transform: scale(1.1);
+  background-color: #3d4148;
+}
+
+.footer-img{
+  width: 340px;
+  margin-left: 15px;
+  margin-top: 50px;
+  
+}
+
+
+.foter{
+  position: fixed;
+  margin-top: -400px;
+  margin-left: 15px;
+  width: 350px;
+  height: 400px;
+  background-color: #1c1f24;
+  border: 2px solid yellow;
+  border-radius: 10px;
+  padding: 15px;
+}
+.foter>p{
+  font-size: 25px;
+  margin-left: 300px;
+}
+.exchange{
+  margin-top: 10px;
+  width: 350px;
+  margin-left: 15px;
+}
